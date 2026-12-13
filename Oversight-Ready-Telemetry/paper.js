@@ -80,6 +80,9 @@ const front = [
       alignment: AlignmentType.CENTER, spacing: { after: 0 } }),
     new Paragraph({ children: [new ExternalHyperlink({ link: 'https://orcid.org/0009-0005-5690-8338',
         children: [new TextRun({ text: 'ORCID: 0009-0005-5690-8338', font: F, size: 20 })] })],
+      alignment: AlignmentType.CENTER, spacing: { after: 0 } }),
+    new Paragraph({ children: [new ExternalHyperlink({ link: 'https://doi.org/10.5281/zenodo.25154966',
+        children: [new TextRun({ text: 'DOI: 10.5281/zenodo.25154966', font: F, size: 20 })] })],
       alignment: AlignmentType.CENTER, spacing: { after: 240 } }),
   ] : [
     new Paragraph({ children: [new TextRun({ text: 'Anonymous Submission', font: F, size: 22 })],
