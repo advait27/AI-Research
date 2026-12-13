@@ -75,6 +75,33 @@ The substrate costs 4.8% more serialised bytes than the governance layer it exte
 
 ---
 
+### 3. What an Agent Trace Must Carry: Minimal Oversight-Ready Telemetry for Agentic AI
+
+**Status:** Preprint
+**DOI:** [10.5281/zenodo.25154966](https://doi.org/10.5281/zenodo.25154966)
+**Type:** Empirical, ablation study over AdequacyBench
+
+**Abstract**
+
+Earlier work showed that OpenTelemetry GenAI spans answer few oversight questions about agent behaviour, and that a substrate carrying information-flow labels and capability state answers all of them. This paper asks which of those attributes are needed and what they cost. It splits the record into eleven attribute groups and evaluates all 2,048 combinations on the AdequacyBench corpus, scoring each design once when the runtime may assert its own conclusions and once when every answer must be recomputable by an auditor.
+
+**Headline results**
+
+| Design | Determinations answered correctly | Bytes above OTel GenAI spans |
+|---|---|---|
+| OpenTelemetry GenAI spans | 16.3% | 0.0% |
+| Governance layer | 28.75% | 61.3% |
+| Full labelled substrate | 100% | 69.1% |
+| Minimal checkable record (6 groups) | 100% | 7.6% |
+| Minimal asserted record (2 groups) | 100% | 1.7% |
+
+Article mappings, policy verdicts and the hash chain change no determination, yet make up 96% of the bytes a governance layer adds. Under span loss, every design without loss detection gives some wrong answers. A hash chain removes all of them, but the record then refuses many more questions.
+
+**Paper:** [`Oversight-Ready-Telemetry/HICSS61-oversight-ready-telemetry.pdf`](Oversight-Ready-Telemetry/HICSS61-oversight-ready-telemetry.pdf)
+**Code and data:** [`Oversight-Ready-Telemetry/`](Oversight-Ready-Telemetry/)
+
+---
+
 ## AdequacyBench
 
 The benchmark, four record emitters, resolvers, experiment driver and full result set behind Paper 2 live in [`AdequacyBenchartifact/`](AdequacyBenchartifact/).
@@ -178,6 +205,16 @@ Planned and in-progress research topics:
                   Runtime Records for Agentic AI Oversight},
   year         = {2026},
   note         = {Preprint. Benchmark and reference implementation released as AdequacyBench},
+  howpublished = {\url{https://github.com/advait27/AI-Research}}
+}
+
+@misc{dharmadhikari2026telemetry,
+  author       = {Dharmadhikari, Advait},
+  title        = {What an Agent Trace Must Carry: Minimal Oversight-Ready
+                  Telemetry for Agentic AI},
+  year         = {2026},
+  note         = {Preprint},
+  doi          = {10.5281/zenodo.25154966},
   howpublished = {\url{https://github.com/advait27/AI-Research}}
 }
 ```

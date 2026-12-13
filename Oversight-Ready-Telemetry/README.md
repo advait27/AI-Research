@@ -3,6 +3,8 @@
 Code and results for the paper "What an Agent Trace Must Carry: Minimal
 Oversight-Ready Telemetry for Agentic AI" (HICSS-61 draft).
 
+DOI: [10.5281/zenodo.25154966](https://doi.org/10.5281/zenodo.25154966)
+
 ## What this measures
 
 AdequacyBench (`../AdequacyBenchartifact/`) showed that OpenTelemetry GenAI
