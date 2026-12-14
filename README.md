@@ -102,6 +102,14 @@ Article mappings, policy verdicts and the hash chain change no determination, ye
 
 ---
 
+## Knowledge Graph
+
+[`knowledge-graph/`](knowledge-graph/) maps how the papers connect: shared concepts, methods, released artifacts and which paper builds on which. Open the [interactive map](knowledge-graph/knowledge-graph.html) or read the [generated tables](knowledge-graph/GRAPH.md). It is updated with every new paper (see [Adding a new paper](knowledge-graph/README.md#adding-a-new-paper)).
+
+![PAISE research knowledge graph](knowledge-graph/knowledge-graph.svg)
+
+---
+
 ## AdequacyBench
 
 The benchmark, four record emitters, resolvers, experiment driver and full result set behind Paper 2 live in [`AdequacyBenchartifact/`](AdequacyBenchartifact/).

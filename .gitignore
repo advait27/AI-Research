@@ -1,0 +1,11 @@
+# Knowledge graph: unpublished papers and local render receipts stay off GitHub
+knowledge-graph/graph.private.json
+knowledge-graph/archify/layout.private.json
+knowledge-graph/private/
+knowledge-graph/.archify-review/
+knowledge-graph/*.finalize.json
+knowledge-graph/*.finalize-summary.json
+knowledge-graph/*.browser-check.json
+knowledge-graph/*.delivery.json
+.DS_Store
+__pycache__/
