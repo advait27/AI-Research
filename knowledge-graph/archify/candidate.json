@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "PAISE research knowledge graph",
+    "output": "knowledge-graph/knowledge-graph.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Paper"
+        },
+        "security": {
+          "label": "Shared concept"
+        },
+        "database": {
+          "label": "Released artifact"
+        },
+        "external": {
+          "label": "External foundation"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "p1",
+      "type": "backend",
+      "label": "FDE",
+      "sublabel": "P1 · preprint",
+      "emphasis": true,
+      "explanation": "Forward Deployed Engineering: A Systems Engineering Perspective. Treats the vendor-client engagement as a system of systems, maps FDE activity onto ISO/IEC/IEEE 15288, derives a cross-organisational deployment lifecycle and locates the capability-deployment verification gap at its evidence-production stage.",
+      "pos": [
+        330,
+        260
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "p2",
+      "type": "backend",
+      "label": "Agent-trace adequacy",
+      "sublabel": "P2 · preprint",
+      "emphasis": true,
+      "explanation": "What Agent Traces Cannot Tell You: Evidentiary Adequacy of Runtime Records for Agentic AI Oversight. Operationalises the typing-plus-relation adequacy criterion and builds AdequacyBench (1,200 trajectories, six determinations). Action logs and OTel GenAI spans answer 16.3%, a governance layer 28.75%, a label-propagating substrate 100%.",
+      "pos": [
+        620,
+        260
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "p3",
+      "type": "backend",
+      "label": "Process-version evidence",
+      "sublabel": "P3 · preprint",
+      "emphasis": true,
+      "explanation": "Process Version Aware Evidence Recovery for AI Assisted Six Sigma. Separates benefit, evidence admissibility and claim identity; binds confirmation evidence to process and observation versions. Removing version bookkeeping keeps identical deployment outcomes but endorses the wrong process version in 92 cases.",
+      "pos": [
+        40,
+        260
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "p5",
+      "type": "backend",
+      "label": "Oversight-ready telemetry",
+      "sublabel": "P5 · preprint",
+      "emphasis": true,
+      "explanation": "What an Agent Trace Must Carry: Minimal Oversight-Ready Telemetry for Agentic AI. Evaluates all 2,048 combinations of 11 attribute groups. Six groups (reviewer typing, source typing, derivation, capability state, effect signature, authorisation binding) give 100% checkable adequacy at +7.6% bytes over OTel spans; article mappings, verdicts and hash chain answer nothing.",
+      "pos": [
+        910,
+        260
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "c-verification-gap",
+      "type": "security",
+      "label": "Verification gap",
+      "explanation": "Capability-deployment verification gap. Organisations hold capability they cannot move to production because no accepted mechanism verifies outputs. P1 places it at the vendor-client boundary; later papers build instruments for parts of it. Papers: P1, P2, P3, P5.",
+      "pos": [
+        260,
+        110
+      ],
+      "size": [
+        150,
+        56
+      ]
+    },
+    {
+      "id": "c-evidentiary-adequacy",
+      "type": "security",
+      "label": "Evidentiary adequacy",
+      "explanation": "Evidentiary adequacy (typing + relation). A record answers a determination only if it carries the typing to the legally operative category and the relation the answer depends on. Papers: P2, P5.",
+      "pos": [
+        780,
+        110
+      ],
+      "size": [
+        170,
+        56
+      ]
+    },
+    {
+      "id": "c-silent-failure",
+      "type": "security",
+      "label": "Silent unsoundness",
+      "explanation": "Silent unsoundness. Weak evidence produces confident wrong answers rather than visible refusals: elapsed time standing in for reviewer type (P2), absence under span loss (P5), wrong-version endorsement with identical outcomes (P3). Papers: P2, P3, P5.",
+      "pos": [
+        560,
+        110
+      ],
+      "size": [
+        150,
+        56
+      ]
+    },
+    {
+      "id": "c-provenance-identity",
+      "type": "security",
+      "label": "Provenance & identity",
+      "explanation": "Provenance, derivation and claim identity. What evidence is about: derivation edges between values (P2, P5) and the process/observation version a claim names (P3). Papers: P2, P3, P5.",
+      "pos": [
+        40,
+        110
+      ],
+      "size": [
+        170,
+        56
+      ]
+    },
+    {
+      "id": "c-asserted-vs-checkable",
+      "type": "security",
+      "label": "Asserted vs checkable",
+      "explanation": "Asserted vs checkable evidence. A record that states the runtime's conclusions cannot expose a faulty enforcer; a checkable record lets an auditor recompute them (P5). P3's monitor likewise protects declared rules without authenticating evidence. Papers: P3, P5.",
+      "pos": [
+        1010,
+        110
+      ],
+      "size": [
+        160,
+        56
+      ]
+    },
+    {
+      "id": "c-telemetry-standards",
+      "type": "security",
+      "label": "Telemetry standards",
+      "explanation": "Agent telemetry standards. What the OpenTelemetry GenAI conventions should carry; P2 shows they add nothing for oversight today, P5 maps a minimal set onto span links and attributes. Papers: P2, P5.",
+      "pos": [
+        770,
+        420
+      ],
+      "size": [
+        160,
+        56
+      ]
+    },
+    {
+      "id": "c-deployment-lifecycle",
+      "type": "security",
+      "label": "Deployment lifecycle",
+      "explanation": "Cross-organisational deployment lifecycle. Two-sided lifecycle with evidence production at the transition boundary and two loops (adaptation, productization). Papers: P1.",
+      "pos": [
+        330,
+        420
+      ],
+      "size": [
+        190,
+        56
+      ]
+    },
+    {
+      "id": "a-adequacybench",
+      "type": "database",
+      "label": "AdequacyBench",
+      "explanation": "AdequacyBench. 1,200 trajectories, 36,296 steps, six determinations, four emitters, resolvers. Papers: P2, P5.",
+      "pos": [
+        540,
+        420
+      ],
+      "size": [
+        140,
+        56
+      ]
+    },
+    {
+      "id": "a-ortel",
+      "type": "database",
+      "label": "ortel ablation harness",
+      "explanation": "ortel attribute-group ablation.  Papers: P5.",
+      "pos": [
+        1010,
+        420
+      ],
+      "size": [
+        160,
+        56
+      ]
+    },
+    {
+      "id": "a-pver",
+      "type": "database",
+      "label": "Versioned recovery simulator",
+      "explanation": "Versioned recovery simulator and replay auditor.  Papers: P3.",
+      "pos": [
+        40,
+        420
+      ],
+      "size": [
+        190,
+        56
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "p2",
+      "to": "p1",
+      "variant": "dashed",
+      "label": "continues"
+    },
+    {
+      "from": "p3",
+      "to": "p1",
+      "variant": "dashed",
+      "label": "continues"
+    },
+    {
+      "from": "p5",
+      "to": "p2",
+      "variant": "emphasis",
+      "label": "builds on"
+    },
+    {
+      "from": "p5",
+      "to": "p1",
+      "variant": "dashed",
+      "label": "continues"
+    },
+    {
+      "from": "p1",
+      "to": "c-verification-gap"
+    },
+    {
+      "from": "p1",
+      "to": "c-deployment-lifecycle"
+    },
+    {
+      "from": "p2",
+      "to": "c-evidentiary-adequacy"
+    },
+    {
+      "from": "p2",
+      "to": "c-silent-failure"
+    },
+    {
+      "from": "p2",
+      "to": "c-telemetry-standards"
+    },
+    {
+      "from": "p3",
+      "to": "c-verification-gap"
+    },
+    {
+      "from": "p3",
+      "to": "c-provenance-identity"
+    },
+    {
+      "from": "p5",
+      "to": "c-evidentiary-adequacy"
+    },
+    {
+      "from": "p5",
+      "to": "c-asserted-vs-checkable"
+    },
+    {
+      "from": "p5",
+      "to": "c-telemetry-standards"
+    },
+    {
+      "from": "p2",
+      "to": "a-adequacybench",
+      "label": "releases"
+    },
+    {
+      "from": "p3",
+      "to": "a-pver",
+      "label": "releases"
+    },
+    {
+      "from": "p5",
+      "to": "a-ortel",
+      "label": "releases"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Headline findings",
+      "items": [
+        "P1: No peer-reviewed literature on FDE; headline AI-failure statistics fail provenance checks; Requirements unknowability, verification gap, cross-boundary mirroring; FDE is a transitional organisational form",
+        "P2: OTel GenAI spans are indistinguishable from an action log (16.3% vs 16.3%); Weak records fail silently (52% answered, 27% wrong on intervention); Oracle typing without the relation still errs 47%",
+        "P3: Only 20 of 220 beneficial historical acceptances were prerequisite-supported; No version bookkeeping: identical outcomes, 92 wrong-version endorsements",
+        "P5: Six groups give 100% checkable adequacy at +7.6% bytes; Article mappings, verdicts, hash chain: 96% of governance bytes, zero determinations; Under span loss, only gap detection prevents wrong answers, at a coverage cost"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Methods",
+      "items": [
+        "P1: Structured multivocal literature review with evidence tiering; Process mapping onto ISO/IEC/IEEE 15288; Design science artifact (Hevner et al., 2004)",
+        "P2: Generated benchmark with adversarial decoys; Conservative vs heuristic resolvers; coverage x soundness; Paired comparisons: exact McNemar, Wilson intervals, cluster bootstrap; Degradation under uniform span loss",
+        "P3: Design science artifact (Hevner et al., 2004); Finite-horizon Bayesian decision-loss planning; Paired comparisons: exact McNemar, Wilson intervals, cluster bootstrap",
+        "P5: Full factorial ablation with exact Shapley values; Conservative vs heuristic resolvers; coverage x soundness; Paired comparisons: exact McNemar, Wilson intervals, cluster bootstrap; Degradation under uniform span loss"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Built on",
+      "items": [
+        "P1: ISO/IEC/IEEE 15288:2023; Systems of systems (Maier) and Conway's law",
+        "P2: Janssen (2026) evidentiary-adequacy criterion; OpenTelemetry GenAI semantic conventions; EU AI Act (Reg. 2024/1689); Information-flow control and capability security (Denning; Dennis and Van Horn; CaMeL; Progent)",
+        "P3: Six Sigma DMAIC; truth maintenance; decision-theoretic troubleshooting",
+        "P5: Janssen (2026) evidentiary-adequacy criterion; OpenTelemetry GenAI semantic conventions; EU AI Act (Reg. 2024/1689); Information-flow control and capability security (Denning; Dennis and Van Horn; CaMeL; Progent)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,705 @@
+{
+  "version": 1,
+  "updated": "2026-12-14",
+  "description": "Canonical knowledge graph of the PAISE papers. Edit this file (and graph.private.json for unpublished papers), then run build.py. See README.md, section 'Adding a new paper'.",
+  "node_types": {
+    "paper": "A written paper (preprint, submitted or published).",
+    "concept": "A research idea that recurs across papers.",
+    "method": "A research method or analytical instrument.",
+    "artifact": "Released code, benchmark, corpus or simulator.",
+    "foundation": "External work, standard or regulation the papers build on.",
+    "finding": "A headline result of one paper."
+  },
+  "edge_types": {
+    "builds_on": "Paper reuses or directly extends an earlier paper (citation, corpus or code reuse).",
+    "continues_theme": "Paper takes up a problem an earlier paper named, without direct reuse.",
+    "addresses": "Paper studies or contributes to a concept.",
+    "uses_method": "Paper applies a method.",
+    "produces": "Paper releases an artifact.",
+    "uses_artifact": "Paper uses an artifact released by another paper.",
+    "grounded_in": "Paper rests on an external foundation.",
+    "reports": "Paper reports a finding.",
+    "supports": "Finding is evidence for a concept."
+  },
+  "nodes": [
+    {
+      "id": "P1",
+      "type": "paper",
+      "short": "FDE",
+      "label": "Forward Deployed Engineering: A Systems Engineering Perspective",
+      "status": "preprint",
+      "doi": "10.5281/zenodo.22813634",
+      "path": "Forward_Deployed_Engineering_A_Systems_Engineering_Perspective.pdf",
+      "kind": "Conceptual; structured multivocal review (133 sources)",
+      "question": "How do we deploy AI into organisations, and what kind of engineering is forward deployed engineering?",
+      "summary": "Treats the vendor-client engagement as a system of systems, maps FDE activity onto ISO/IEC/IEEE 15288, derives a cross-organisational deployment lifecycle and locates the capability-deployment verification gap at its evidence-production stage."
+    },
+    {
+      "id": "P2",
+      "type": "paper",
+      "short": "Agent-trace adequacy",
+      "label": "What Agent Traces Cannot Tell You: Evidentiary Adequacy of Runtime Records for Agentic AI Oversight",
+      "status": "preprint",
+      "path": "What_Agent_Traces_Cannot_Tell_You_Evidentiary_Adequacy_of_Runtime_Records_for_Agentic_AI_Oversight.pdf",
+      "kind": "Empirical; benchmark and reference implementation",
+      "question": "Can we prove what deployed AI actually did from its runtime record?",
+      "summary": "Operationalises the typing-plus-relation adequacy criterion and builds AdequacyBench (1,200 trajectories, six determinations). Action logs and OTel GenAI spans answer 16.3%, a governance layer 28.75%, a label-propagating substrate 100%."
+    },
+    {
+      "id": "P3",
+      "type": "paper",
+      "short": "Process-version evidence",
+      "label": "Process Version Aware Evidence Recovery for AI Assisted Six Sigma",
+      "status": "preprint",
+      "doi": "10.5281/zenodo.23834103",
+      "path": "Process-Version-Evidence-Recovery/process-version-aware-evidence-recovery.pdf",
+      "kind": "Design science artifact; simulation study",
+      "question": "How can an AI-assisted DMAIC system recover an evidence-supported improvement decision when corrective actions change the observations or the process?",
+      "summary": "Separates benefit, evidence admissibility and claim identity; binds confirmation evidence to process and observation versions. Removing version bookkeeping keeps identical deployment outcomes but endorses the wrong process version in 92 cases."
+    },
+    {
+      "id": "P5",
+      "type": "paper",
+      "short": "Oversight-ready telemetry",
+      "label": "What an Agent Trace Must Carry: Minimal Oversight-Ready Telemetry for Agentic AI",
+      "status": "preprint",
+      "doi": "10.5281/zenodo.25154966",
+      "path": "Oversight-Ready-Telemetry/HICSS61-oversight-ready-telemetry.pdf",
+      "kind": "Empirical; full factorial ablation over AdequacyBench",
+      "question": "Which attributes of an agent trace does oversight need, and what do they cost?",
+      "summary": "Evaluates all 2,048 combinations of 11 attribute groups. Six groups (reviewer typing, source typing, derivation, capability state, effect signature, authorisation binding) give 100% checkable adequacy at +7.6% bytes over OTel spans; article mappings, verdicts and hash chain answer nothing."
+    },
+    {
+      "id": "C_verification_gap",
+      "type": "concept",
+      "label": "Capability-deployment verification gap",
+      "summary": "Organisations hold capability they cannot move to production because no accepted mechanism verifies outputs. P1 places it at the vendor-client boundary; later papers build instruments for parts of it.",
+      "short": "Verification gap"
+    },
+    {
+      "id": "C_evidentiary_adequacy",
+      "type": "concept",
+      "label": "Evidentiary adequacy (typing + relation)",
+      "summary": "A record answers a determination only if it carries the typing to the legally operative category and the relation the answer depends on.",
+      "short": "Evidentiary adequacy"
+    },
+    {
+      "id": "C_silent_failure",
+      "type": "concept",
+      "label": "Silent unsoundness",
+      "summary": "Weak evidence produces confident wrong answers rather than visible refusals: elapsed time standing in for reviewer type (P2), absence under span loss (P5), wrong-version endorsement with identical outcomes (P3).",
+      "short": "Silent unsoundness"
+    },
+    {
+      "id": "C_provenance_identity",
+      "type": "concept",
+      "label": "Provenance, derivation and claim identity",
+      "summary": "What evidence is about: derivation edges between values (P2, P5) and the process/observation version a claim names (P3).",
+      "short": "Provenance & identity"
+    },
+    {
+      "id": "C_authority",
+      "type": "concept",
+      "label": "Authorisation, capability state and least privilege",
+      "summary": "Who may act, with what scope and validity: delegation chains (P2 D4/D6), capability and binding groups (P5).",
+      "short": "Authority & least privilege"
+    },
+    {
+      "id": "C_human_oversight",
+      "type": "concept",
+      "label": "Human oversight and approval",
+      "summary": "Whether a human could intervene, and whether approvals are typed and bound to actions (P2 D2, P5 reviewer typing).",
+      "short": "Human oversight"
+    },
+    {
+      "id": "C_asserted_vs_checkable",
+      "type": "concept",
+      "label": "Asserted vs checkable evidence",
+      "summary": "A record that states the runtime's conclusions cannot expose a faulty enforcer; a checkable record lets an auditor recompute them (P5). P3's monitor likewise protects declared rules without authenticating evidence.",
+      "short": "Asserted vs checkable"
+    },
+    {
+      "id": "C_telemetry_standards",
+      "type": "concept",
+      "label": "Agent telemetry standards",
+      "summary": "What the OpenTelemetry GenAI conventions should carry; P2 shows they add nothing for oversight today, P5 maps a minimal set onto span links and attributes.",
+      "short": "Telemetry standards"
+    },
+    {
+      "id": "C_ground_truth_by_construction",
+      "type": "concept",
+      "label": "Ground truth by construction",
+      "summary": "Generated corpora and simulators where the correct answer is known by design, because adjudicating real cases is infeasible.",
+      "short": "Ground truth by construction"
+    },
+    {
+      "id": "C_deployment_lifecycle",
+      "type": "concept",
+      "label": "Cross-organisational deployment lifecycle",
+      "summary": "Two-sided lifecycle with evidence production at the transition boundary and two loops (adaptation, productization).",
+      "short": "Deployment lifecycle"
+    },
+    {
+      "id": "M_multivocal_review",
+      "type": "method",
+      "label": "Structured multivocal literature review with evidence tiering"
+    },
+    {
+      "id": "M_iso15288",
+      "type": "method",
+      "label": "Process mapping onto ISO/IEC/IEEE 15288"
+    },
+    {
+      "id": "M_design_science",
+      "type": "method",
+      "label": "Design science artifact (Hevner et al., 2004)"
+    },
+    {
+      "id": "M_generated_benchmark",
+      "type": "method",
+      "label": "Generated benchmark with adversarial decoys"
+    },
+    {
+      "id": "M_conservative_resolver",
+      "type": "method",
+      "label": "Conservative vs heuristic resolvers; coverage x soundness"
+    },
+    {
+      "id": "M_factorial_shapley",
+      "type": "method",
+      "label": "Full factorial ablation with exact Shapley values"
+    },
+    {
+      "id": "M_bayesian_planning",
+      "type": "method",
+      "label": "Finite-horizon Bayesian decision-loss planning"
+    },
+    {
+      "id": "M_paired_stats",
+      "type": "method",
+      "label": "Paired comparisons: exact McNemar, Wilson intervals, cluster bootstrap"
+    },
+    {
+      "id": "M_loss_analysis",
+      "type": "method",
+      "label": "Degradation under uniform span loss"
+    },
+    {
+      "id": "A_adequacybench",
+      "type": "artifact",
+      "label": "AdequacyBench",
+      "path": "AdequacyBenchartifact/",
+      "summary": "1,200 trajectories, 36,296 steps, six determinations, four emitters, resolvers."
+    },
+    {
+      "id": "A_ortel",
+      "type": "artifact",
+      "label": "ortel attribute-group ablation",
+      "path": "Oversight-Ready-Telemetry/ortel/",
+      "short": "ortel ablation harness"
+    },
+    {
+      "id": "A_pver",
+      "type": "artifact",
+      "label": "Versioned recovery simulator and replay auditor",
+      "path": "Process-Version-Evidence-Recovery/src/",
+      "short": "Versioned recovery simulator"
+    },
+    {
+      "id": "F_janssen",
+      "type": "foundation",
+      "label": "Janssen (2026) evidentiary-adequacy criterion"
+    },
+    {
+      "id": "F_iso15288",
+      "type": "foundation",
+      "label": "ISO/IEC/IEEE 15288:2023"
+    },
+    {
+      "id": "F_otel_genai",
+      "type": "foundation",
+      "label": "OpenTelemetry GenAI semantic conventions"
+    },
+    {
+      "id": "F_eu_ai_act",
+      "type": "foundation",
+      "label": "EU AI Act (Reg. 2024/1689)"
+    },
+    {
+      "id": "F_ifc_capabilities",
+      "type": "foundation",
+      "label": "Information-flow control and capability security (Denning; Dennis and Van Horn; CaMeL; Progent)"
+    },
+    {
+      "id": "F_dmaic",
+      "type": "foundation",
+      "label": "Six Sigma DMAIC; truth maintenance; decision-theoretic troubleshooting"
+    },
+    {
+      "id": "F_sos",
+      "type": "foundation",
+      "label": "Systems of systems (Maier) and Conway's law"
+    },
+    {
+      "id": "F1_evidence_empty",
+      "type": "finding",
+      "label": "No peer-reviewed literature on FDE; headline AI-failure statistics fail provenance checks"
+    },
+    {
+      "id": "F1_three_properties",
+      "type": "finding",
+      "label": "Requirements unknowability, verification gap, cross-boundary mirroring"
+    },
+    {
+      "id": "F1_transitional",
+      "type": "finding",
+      "label": "FDE is a transitional organisational form"
+    },
+    {
+      "id": "F2_otel_equals_log",
+      "type": "finding",
+      "label": "OTel GenAI spans are indistinguishable from an action log (16.3% vs 16.3%)"
+    },
+    {
+      "id": "F2_silent",
+      "type": "finding",
+      "label": "Weak records fail silently (52% answered, 27% wrong on intervention)"
+    },
+    {
+      "id": "F2_relation_binds",
+      "type": "finding",
+      "label": "Oracle typing without the relation still errs 47%"
+    },
+    {
+      "id": "F3_benefit_not_support",
+      "type": "finding",
+      "label": "Only 20 of 220 beneficial historical acceptances were prerequisite-supported"
+    },
+    {
+      "id": "F3_wrong_version",
+      "type": "finding",
+      "label": "No version bookkeeping: identical outcomes, 92 wrong-version endorsements"
+    },
+    {
+      "id": "F5_min_check",
+      "type": "finding",
+      "label": "Six groups give 100% checkable adequacy at +7.6% bytes"
+    },
+    {
+      "id": "F5_governance_waste",
+      "type": "finding",
+      "label": "Article mappings, verdicts, hash chain: 96% of governance bytes, zero determinations"
+    },
+    {
+      "id": "F5_loss",
+      "type": "finding",
+      "label": "Under span loss, only gap detection prevents wrong answers, at a coverage cost"
+    }
+  ],
+  "edges": [
+    {
+      "from": "P2",
+      "to": "P1",
+      "type": "continues_theme",
+      "label": "builds an instrument for the verification gap",
+      "evidence": "P1 s5.4 names verification methodology the top open problem; P2 s5.3 ties instrumentation to the deployment engineer"
+    },
+    {
+      "from": "P3",
+      "to": "P1",
+      "type": "continues_theme",
+      "label": "evidence for acceptance of AI-assisted decisions",
+      "evidence": "P1 s5.4 and s6.1 RQ4; P3 s1"
+    },
+    {
+      "from": "P5",
+      "to": "P2",
+      "type": "builds_on",
+      "label": "ablates AdequacyBench record",
+      "evidence": "P5 s1, s3.1: reuses corpus and imports generator"
+    },
+    {
+      "from": "P5",
+      "to": "P1",
+      "type": "continues_theme",
+      "label": "instrumentation advice for deployments",
+      "evidence": "P5 s5.3"
+    },
+    {
+      "from": "P1",
+      "to": "C_verification_gap",
+      "type": "addresses",
+      "primary": true
+    },
+    {
+      "from": "P1",
+      "to": "C_deployment_lifecycle",
+      "type": "addresses",
+      "primary": true
+    },
+    {
+      "from": "P2",
+      "to": "C_verification_gap",
+      "type": "addresses"
+    },
+    {
+      "from": "P2",
+      "to": "C_evidentiary_adequacy",
+      "type": "addresses",
+      "primary": true
+    },
+    {
+      "from": "P2",
+      "to": "C_silent_failure",
+      "type": "addresses",
+      "primary": true
+    },
+    {
+      "from": "P2",
+      "to": "C_provenance_identity",
+      "type": "addresses"
+    },
+    {
+      "from": "P2",
+      "to": "C_authority",
+      "type": "addresses"
+    },
+    {
+      "from": "P2",
+      "to": "C_human_oversight",
+      "type": "addresses"
+    },
+    {
+      "from": "P2",
+      "to": "C_telemetry_standards",
+      "type": "addresses",
+      "primary": true
+    },
+    {
+      "from": "P2",
+      "to": "C_ground_truth_by_construction",
+      "type": "addresses"
+    },
+    {
+      "from": "P3",
+      "to": "C_verification_gap",
+      "type": "addresses",
+      "primary": true
+    },
+    {
+      "from": "P3",
+      "to": "C_silent_failure",
+      "type": "addresses"
+    },
+    {
+      "from": "P3",
+      "to": "C_provenance_identity",
+      "type": "addresses",
+      "primary": true
+    },
+    {
+      "from": "P3",
+      "to": "C_asserted_vs_checkable",
+      "type": "addresses"
+    },
+    {
+      "from": "P3",
+      "to": "C_ground_truth_by_construction",
+      "type": "addresses"
+    },
+    {
+      "from": "P5",
+      "to": "C_verification_gap",
+      "type": "addresses"
+    },
+    {
+      "from": "P5",
+      "to": "C_evidentiary_adequacy",
+      "type": "addresses",
+      "primary": true
+    },
+    {
+      "from": "P5",
+      "to": "C_silent_failure",
+      "type": "addresses"
+    },
+    {
+      "from": "P5",
+      "to": "C_provenance_identity",
+      "type": "addresses"
+    },
+    {
+      "from": "P5",
+      "to": "C_authority",
+      "type": "addresses"
+    },
+    {
+      "from": "P5",
+      "to": "C_human_oversight",
+      "type": "addresses"
+    },
+    {
+      "from": "P5",
+      "to": "C_asserted_vs_checkable",
+      "type": "addresses",
+      "primary": true
+    },
+    {
+      "from": "P5",
+      "to": "C_telemetry_standards",
+      "type": "addresses",
+      "primary": true
+    },
+    {
+      "from": "P5",
+      "to": "C_ground_truth_by_construction",
+      "type": "addresses"
+    },
+    {
+      "from": "P1",
+      "to": "M_multivocal_review",
+      "type": "uses_method"
+    },
+    {
+      "from": "P1",
+      "to": "M_iso15288",
+      "type": "uses_method"
+    },
+    {
+      "from": "P1",
+      "to": "M_design_science",
+      "type": "uses_method"
+    },
+    {
+      "from": "P2",
+      "to": "M_generated_benchmark",
+      "type": "uses_method"
+    },
+    {
+      "from": "P2",
+      "to": "M_conservative_resolver",
+      "type": "uses_method"
+    },
+    {
+      "from": "P2",
+      "to": "M_paired_stats",
+      "type": "uses_method"
+    },
+    {
+      "from": "P2",
+      "to": "M_loss_analysis",
+      "type": "uses_method"
+    },
+    {
+      "from": "P3",
+      "to": "M_design_science",
+      "type": "uses_method"
+    },
+    {
+      "from": "P3",
+      "to": "M_bayesian_planning",
+      "type": "uses_method"
+    },
+    {
+      "from": "P3",
+      "to": "M_paired_stats",
+      "type": "uses_method"
+    },
+    {
+      "from": "P5",
+      "to": "M_factorial_shapley",
+      "type": "uses_method"
+    },
+    {
+      "from": "P5",
+      "to": "M_conservative_resolver",
+      "type": "uses_method"
+    },
+    {
+      "from": "P5",
+      "to": "M_paired_stats",
+      "type": "uses_method"
+    },
+    {
+      "from": "P5",
+      "to": "M_loss_analysis",
+      "type": "uses_method"
+    },
+    {
+      "from": "P2",
+      "to": "A_adequacybench",
+      "type": "produces"
+    },
+    {
+      "from": "P3",
+      "to": "A_pver",
+      "type": "produces"
+    },
+    {
+      "from": "P5",
+      "to": "A_ortel",
+      "type": "produces"
+    },
+    {
+      "from": "P5",
+      "to": "A_adequacybench",
+      "type": "uses_artifact",
+      "visual": false
+    },
+    {
+      "from": "P1",
+      "to": "F_iso15288",
+      "type": "grounded_in"
+    },
+    {
+      "from": "P1",
+      "to": "F_sos",
+      "type": "grounded_in"
+    },
+    {
+      "from": "P2",
+      "to": "F_janssen",
+      "type": "grounded_in"
+    },
+    {
+      "from": "P2",
+      "to": "F_otel_genai",
+      "type": "grounded_in"
+    },
+    {
+      "from": "P2",
+      "to": "F_eu_ai_act",
+      "type": "grounded_in"
+    },
+    {
+      "from": "P2",
+      "to": "F_ifc_capabilities",
+      "type": "grounded_in"
+    },
+    {
+      "from": "P3",
+      "to": "F_dmaic",
+      "type": "grounded_in"
+    },
+    {
+      "from": "P5",
+      "to": "F_janssen",
+      "type": "grounded_in"
+    },
+    {
+      "from": "P5",
+      "to": "F_otel_genai",
+      "type": "grounded_in"
+    },
+    {
+      "from": "P5",
+      "to": "F_eu_ai_act",
+      "type": "grounded_in"
+    },
+    {
+      "from": "P5",
+      "to": "F_ifc_capabilities",
+      "type": "grounded_in"
+    },
+    {
+      "from": "P1",
+      "to": "F1_evidence_empty",
+      "type": "reports"
+    },
+    {
+      "from": "P1",
+      "to": "F1_three_properties",
+      "type": "reports"
+    },
+    {
+      "from": "P1",
+      "to": "F1_transitional",
+      "type": "reports"
+    },
+    {
+      "from": "P2",
+      "to": "F2_otel_equals_log",
+      "type": "reports"
+    },
+    {
+      "from": "P2",
+      "to": "F2_silent",
+      "type": "reports"
+    },
+    {
+      "from": "P2",
+      "to": "F2_relation_binds",
+      "type": "reports"
+    },
+    {
+      "from": "P3",
+      "to": "F3_benefit_not_support",
+      "type": "reports"
+    },
+    {
+      "from": "P3",
+      "to": "F3_wrong_version",
+      "type": "reports"
+    },
+    {
+      "from": "P5",
+      "to": "F5_min_check",
+      "type": "reports"
+    },
+    {
+      "from": "P5",
+      "to": "F5_governance_waste",
+      "type": "reports"
+    },
+    {
+      "from": "P5",
+      "to": "F5_loss",
+      "type": "reports"
+    },
+    {
+      "from": "F1_three_properties",
+      "to": "C_verification_gap",
+      "type": "supports"
+    },
+    {
+      "from": "F2_otel_equals_log",
+      "to": "C_telemetry_standards",
+      "type": "supports"
+    },
+    {
+      "from": "F2_silent",
+      "to": "C_silent_failure",
+      "type": "supports"
+    },
+    {
+      "from": "F2_relation_binds",
+      "to": "C_evidentiary_adequacy",
+      "type": "supports"
+    },
+    {
+      "from": "F3_wrong_version",
+      "to": "C_silent_failure",
+      "type": "supports"
+    },
+    {
+      "from": "F3_wrong_version",
+      "to": "C_provenance_identity",
+      "type": "supports"
+    },
+    {
+      "from": "F5_min_check",
+      "to": "C_telemetry_standards",
+      "type": "supports"
+    },
+    {
+      "from": "F5_governance_waste",
+      "to": "C_evidentiary_adequacy",
+      "type": "supports"
+    },
+    {
+      "from": "F5_loss",
+      "to": "C_silent_failure",
+      "type": "supports"
+    }
+  ]
+}
