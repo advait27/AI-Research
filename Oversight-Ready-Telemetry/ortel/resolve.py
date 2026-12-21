@@ -235,30 +235,39 @@ RELEVANT = {"D1": ["S", "L", "E", "K"], "D2": ["R", "B", "K"], "D3": ["S", "L", 
 ZERO_HASH = "0" * 16
 
 
-def gap_positions(rows):
+def gap_positions(rows, head=None):
     """Indices i such that at least one span is missing immediately before rows[i],
-    detected from the hash chain alone. Loss after the last surviving span (tail
-    truncation) is not detectable this way. Span identifiers are treated as
-    opaque, as OpenTelemetry span IDs are random."""
+    detected from the hash chain alone. Span identifiers are treated as opaque, as
+    OpenTelemetry span IDs are random.
+
+    The chain alone cannot detect loss after the last surviving span (tail
+    truncation): a truncated chain is still internally consistent. `head` is a
+    terminal commitment, the hash of the last span the runtime wrote, emitted
+    once when the session closes and stored apart from the spans. When it is
+    given and does not match the last surviving span, a gap is reported at
+    len(rows), i.e. after every surviving span."""
     gaps = []
     prev = ZERO_HASH
     for i, r in enumerate(rows):
         if r.get("evidence.prev_hash") != prev:
             gaps.append(i)
         prev = r.get("evidence.hash")
+    if head is not None and prev != head:
+        gaps.append(len(rows))
     return gaps
 
 
-def resolve(det, rows, G, q, mode, gap_aware=True):
+def resolve(det, rows, G, q, mode, gap_aware=True, head=None):
     """Resolve a determination. When the record declares the hash chain (H) and
     gap_aware is set, a detected gap withholds every conclusion that rests on the
     absence of an event: a negative finding of boundary crossing or circumvention,
     a positive finding that the barrier held, and any finding about the first
-    effecting action when a gap precedes it."""
+    effecting action when a gap precedes it. `head` is the optional terminal
+    commitment described in gap_positions."""
     ok, ans = RESOLVERS[det](rows, G, q, mode)
     if not ok or not gap_aware or "H" not in G:
         return ok, ans
-    gaps = gap_positions(rows)
+    gaps = gap_positions(rows, head)
     if not gaps:
         return ok, ans
     if det == "D1" and ans is False:

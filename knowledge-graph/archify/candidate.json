@@ -78,7 +78,7 @@
       "label": "Oversight-ready telemetry",
       "sublabel": "P5 · preprint",
       "emphasis": true,
-      "explanation": "What an Agent Trace Must Carry: Minimal Oversight-Ready Telemetry for Agentic AI. Evaluates all 2,048 combinations of 11 attribute groups. Six groups (reviewer typing, source typing, derivation, capability state, effect signature, authorisation binding) give 100% checkable adequacy at +7.6% bytes over OTel spans; article mappings, verdicts and hash chain answer nothing.",
+      "explanation": "What an Agent Trace Must Carry: Minimal Oversight-Ready Telemetry for Agentic AI. Evaluates all 2,048 combinations of 11 attribute groups. Six groups (reviewer typing, source typing, derivation, capability state, effect signature, authorisation binding) give 100% checkable adequacy at +7.6% bytes over OTel spans; article mappings, verdicts and hash chain answer none of the six determinations.",
       "pos": [
         910,
         260
@@ -318,7 +318,7 @@
         "P1: No peer-reviewed literature on FDE; headline AI-failure statistics fail provenance checks; Requirements unknowability, verification gap, cross-boundary mirroring; FDE is a transitional organisational form",
         "P2: OTel GenAI spans are indistinguishable from an action log (16.3% vs 16.3%); Weak records fail silently (52% answered, 27% wrong on intervention); Oracle typing without the relation still errs 47%",
         "P3: Only 20 of 220 beneficial historical acceptances were prerequisite-supported; No version bookkeeping: identical outcomes, 92 wrong-version endorsements",
-        "P5: Six groups give 100% checkable adequacy at +7.6% bytes; Article mappings, verdicts, hash chain: 96% of governance bytes, zero determinations; Under span loss, only gap detection prevents wrong answers, at a coverage cost"
+        "P5: Six groups give 100% checkable adequacy at +7.6% bytes; Article mappings, verdicts, hash chain: 96% of governance bytes, zero determinations; Under span loss, only gap detection prevents wrong answers, at a coverage cost; tail truncation also needs a terminal commitment"
       ]
     },
     {

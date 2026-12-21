@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "description": "Canonical knowledge graph of the PAISE papers. Edit this file (and graph.private.json for unpublished papers), then run build.py. See README.md, section 'Adding a new paper'.",
   "node_types": {
     "paper": "A written paper (preprint, submitted or published).",
@@ -67,7 +67,7 @@
       "path": "Oversight-Ready-Telemetry/HICSS61-oversight-ready-telemetry.pdf",
       "kind": "Empirical; full factorial ablation over AdequacyBench",
       "question": "Which attributes of an agent trace does oversight need, and what do they cost?",
-      "summary": "Evaluates all 2,048 combinations of 11 attribute groups. Six groups (reviewer typing, source typing, derivation, capability state, effect signature, authorisation binding) give 100% checkable adequacy at +7.6% bytes over OTel spans; article mappings, verdicts and hash chain answer nothing."
+      "summary": "Evaluates all 2,048 combinations of 11 attribute groups. Six groups (reviewer typing, source typing, derivation, capability state, effect signature, authorisation binding) give 100% checkable adequacy at +7.6% bytes over OTel spans; article mappings, verdicts and hash chain answer none of the six determinations."
     },
     {
       "id": "C_verification_gap",
@@ -293,7 +293,7 @@
     {
       "id": "F5_loss",
       "type": "finding",
-      "label": "Under span loss, only gap detection prevents wrong answers, at a coverage cost"
+      "label": "Under span loss, only gap detection prevents wrong answers, at a coverage cost; tail truncation also needs a terminal commitment"
     }
   ],
   "edges": [
