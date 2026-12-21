@@ -39,10 +39,13 @@ be recomputable from source typings and recorded relations).
 | MIN-CHECK | RSECFB | 1.000 | 9,478 | 7.6% |
 | MIN-ASSERT | FK | 1.000 | 8,956 | 1.7% |
 
-V, M and H never change an answer but are 96% of the bytes the governance
+V, M and H never change any of the six determinations but are 96% of the bytes the governance
 layer adds. Under span loss every design without loss detection gives wrong
 answers; with the hash chain (H) a resolver withholds absence-based
-conclusions and gives none, at a cost in coverage.
+conclusions and gives none, at a cost in coverage. The chain alone cannot see tail truncation (loss after the
+last surviving span); a terminal commitment (span count and last hash, emitted
+when the session closes) closes that gap for 71 bytes per trajectory. See
+`tail_truncation` in `results/results.json`.
 
 ## Reproduce
 

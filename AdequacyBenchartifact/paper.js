@@ -261,13 +261,13 @@ A(H('References'));
 'Myers, A. C., & Liskov, B. (2000). Protecting privacy using the decentralized label model. ACM Transactions on Software Engineering and Methodology, 9(4), 410-442. https://doi.org/10.1145/363516.363526',
 'Naik, N. K., Saroj, A. K., Poudel, V. P., Samantray, S., & Patel, A. (2026). Traccia: An OpenTelemetry-based governance platform for AI systems [Preprint]. arXiv. https://arxiv.org/abs/2607.14309',
 'Nannini, L., Leon Smith, A., Maggini, M. J., Panai, E., Feliciano, S., Tiulkanov, A., Maran, E., Gealy, J., & Bisconti, P. (2026). AI agents under EU law [Working paper]. arXiv. https://arxiv.org/abs/2604.04604',
-'Nian, Y., Li, L., Yuan, A., Zhang, H., Li, J., Hu, X., Wei, H., Xiao, X., Xiao, C., & Zhao, Y. (2026). Auditable agents [Preprint]. arXiv. https://arxiv.org/abs/2604.05485',
+'Nian, Y., Yuan, A., Zhang, H., Li, J., Li, L., Hu, X., Wei, H., Xiao, X., Xiao, C., & Zhao, Y. (2026). Auditable agents [Preprint]. arXiv. https://arxiv.org/abs/2604.05485',
 'OpenTelemetry Authors. (2026). GenAI semantic conventions. https://github.com/open-telemetry/semantic-conventions-genai',
 'Shi, T., He, J., Wang, Z., Li, H., Wu, L., Guo, W., & Song, D. (2025). Progent: Securing AI agents with privilege control [Preprint]. arXiv. https://arxiv.org/abs/2504.11703',
 'Solozobov, O. (2026a). DEMM-Bench: A cross-regime benchmark for agent-runtime governance-evidence sufficiency [Preprint]. arXiv. https://arxiv.org/abs/2606.20634',
 'Solozobov, O. (2026b). Property-level reconstructability of agent decisions: An anchor-level pilot across vendor SDK adapter regimes [Preprint]. arXiv. https://arxiv.org/abs/2605.12078',
 'Staufer, L., Feng, K., Wei, K., Bailey, L., Duan, Y., Yang, M., Ozisik, A. P., Casper, S., & Kolt, N. (2026). The 2025 AI agent index: Documenting technical and safety features of deployed agentic AI systems. In Proceedings of the 2026 ACM Conference on Fairness, Accountability, and Transparency. Association for Computing Machinery.',
-'Wang, Y., Zhang, J., Cai, T., Liu, Z., Sun, Q., Sun, Z., Wu, Z., Dong, M., Zheng, M., Yin, X., & Zhu, Y. (2026). From agent traces to trust: A survey of evidence tracing and execution provenance in LLM agents [Preprint]. arXiv. https://arxiv.org/abs/2606.04990',
+'Wang, Y., Zhang, J., Wu, Z., Cai, T., Liu, Z., Sun, Z., Zheng, M., Dong, M., Qiu, Y.-X., Yin, X., & Zhu, Y. (2026). From agent traces to trust: A survey of evidence tracing and execution provenance in LLM agents [Preprint]. arXiv. https://arxiv.org/abs/2606.04990',
 'Xu, J., Fan, L., Wang, Z., Li, X., & Liu, H. (2026). Beyond single-use tokens: Durable authorization state for replay-resistant LLM agent actions [Preprint]. arXiv. https://arxiv.org/abs/2608.01710'
 ].forEach(r => A(REF(r)));
 

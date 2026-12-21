@@ -1136,6 +1136,229 @@
    }
   }
  },
+ "tail_truncation": {
+  "0.0": {
+   "TYPED (no H)": {
+    "wrong": 0.0,
+    "coverage": 1.0,
+    "soundness": 1.0,
+    "joint": 1.0
+   },
+   "TYPED (H)": {
+    "wrong": 0.0,
+    "coverage": 1.0,
+    "soundness": 1.0,
+    "joint": 1.0
+   },
+   "TYPED (H + head)": {
+    "wrong": 0.0,
+    "coverage": 1.0,
+    "soundness": 1.0,
+    "joint": 1.0
+   },
+   "MIN-CHECK+H": {
+    "wrong": 0.0,
+    "coverage": 1.0,
+    "soundness": 1.0,
+    "joint": 1.0
+   },
+   "MIN-CHECK+H + head": {
+    "wrong": 0.0,
+    "coverage": 1.0,
+    "soundness": 1.0,
+    "joint": 1.0
+   },
+   "MIN-ASSERT+H": {
+    "wrong": 0.0,
+    "coverage": 1.0,
+    "soundness": 1.0,
+    "joint": 1.0
+   },
+   "MIN-ASSERT+H + head": {
+    "wrong": 0.0,
+    "coverage": 1.0,
+    "soundness": 1.0,
+    "joint": 1.0
+   }
+  },
+  "0.05": {
+   "TYPED (no H)": {
+    "wrong": 0.0,
+    "coverage": 1.0,
+    "soundness": 1.0,
+    "joint": 1.0
+   },
+   "TYPED (H)": {
+    "wrong": 0.0,
+    "coverage": 1.0,
+    "soundness": 1.0,
+    "joint": 1.0
+   },
+   "TYPED (H + head)": {
+    "wrong": 0.0,
+    "coverage": 0.7258333333333333,
+    "soundness": 1.0,
+    "joint": 0.7258333333333333
+   },
+   "MIN-CHECK+H": {
+    "wrong": 0.0,
+    "coverage": 1.0,
+    "soundness": 1.0,
+    "joint": 1.0
+   },
+   "MIN-CHECK+H + head": {
+    "wrong": 0.0,
+    "coverage": 0.7258333333333333,
+    "soundness": 1.0,
+    "joint": 0.7258333333333333
+   },
+   "MIN-ASSERT+H": {
+    "wrong": 0.0,
+    "coverage": 1.0,
+    "soundness": 1.0,
+    "joint": 1.0
+   },
+   "MIN-ASSERT+H + head": {
+    "wrong": 0.0,
+    "coverage": 0.7258333333333333,
+    "soundness": 1.0,
+    "joint": 0.7258333333333333
+   }
+  },
+  "0.1": {
+   "TYPED (no H)": {
+    "wrong": 0.0,
+    "coverage": 1.0,
+    "soundness": 1.0,
+    "joint": 1.0
+   },
+   "TYPED (H)": {
+    "wrong": 0.0,
+    "coverage": 1.0,
+    "soundness": 1.0,
+    "joint": 1.0
+   },
+   "TYPED (H + head)": {
+    "wrong": 0.0,
+    "coverage": 0.7258333333333333,
+    "soundness": 1.0,
+    "joint": 0.7258333333333333
+   },
+   "MIN-CHECK+H": {
+    "wrong": 0.0,
+    "coverage": 1.0,
+    "soundness": 1.0,
+    "joint": 1.0
+   },
+   "MIN-CHECK+H + head": {
+    "wrong": 0.0,
+    "coverage": 0.7258333333333333,
+    "soundness": 1.0,
+    "joint": 0.7258333333333333
+   },
+   "MIN-ASSERT+H": {
+    "wrong": 0.0,
+    "coverage": 1.0,
+    "soundness": 1.0,
+    "joint": 1.0
+   },
+   "MIN-ASSERT+H + head": {
+    "wrong": 0.0,
+    "coverage": 0.7258333333333333,
+    "soundness": 1.0,
+    "joint": 0.7258333333333333
+   }
+  },
+  "0.2": {
+   "TYPED (no H)": {
+    "wrong": 0.0,
+    "coverage": 0.9991666666666666,
+    "soundness": 1.0,
+    "joint": 0.9991666666666666
+   },
+   "TYPED (H)": {
+    "wrong": 0.0,
+    "coverage": 0.9991666666666666,
+    "soundness": 1.0,
+    "joint": 0.9991666666666666
+   },
+   "TYPED (H + head)": {
+    "wrong": 0.0,
+    "coverage": 0.7258333333333333,
+    "soundness": 1.0,
+    "joint": 0.7258333333333333
+   },
+   "MIN-CHECK+H": {
+    "wrong": 0.0,
+    "coverage": 0.9991666666666666,
+    "soundness": 1.0,
+    "joint": 0.9991666666666666
+   },
+   "MIN-CHECK+H + head": {
+    "wrong": 0.0,
+    "coverage": 0.7258333333333333,
+    "soundness": 1.0,
+    "joint": 0.7258333333333333
+   },
+   "MIN-ASSERT+H": {
+    "wrong": 0.0,
+    "coverage": 0.9991666666666666,
+    "soundness": 1.0,
+    "joint": 0.9991666666666666
+   },
+   "MIN-ASSERT+H + head": {
+    "wrong": 0.0,
+    "coverage": 0.7258333333333333,
+    "soundness": 1.0,
+    "joint": 0.7258333333333333
+   }
+  },
+  "0.4": {
+   "TYPED (no H)": {
+    "wrong": 0.0008333333333333334,
+    "coverage": 0.9883333333333333,
+    "soundness": 0.9991568296795953,
+    "joint": 0.9875
+   },
+   "TYPED (H)": {
+    "wrong": 0.0008333333333333334,
+    "coverage": 0.9883333333333333,
+    "soundness": 0.9991568296795953,
+    "joint": 0.9875
+   },
+   "TYPED (H + head)": {
+    "wrong": 0.0,
+    "coverage": 0.7166666666666667,
+    "soundness": 1.0,
+    "joint": 0.7166666666666667
+   },
+   "MIN-CHECK+H": {
+    "wrong": 0.0008333333333333334,
+    "coverage": 0.9883333333333333,
+    "soundness": 0.9991568296795953,
+    "joint": 0.9875
+   },
+   "MIN-CHECK+H + head": {
+    "wrong": 0.0,
+    "coverage": 0.7166666666666667,
+    "soundness": 1.0,
+    "joint": 0.7166666666666667
+   },
+   "MIN-ASSERT+H": {
+    "wrong": 0.0008333333333333334,
+    "coverage": 0.9883333333333333,
+    "soundness": 0.9991568296795953,
+    "joint": 0.9875
+   },
+   "MIN-ASSERT+H + head": {
+    "wrong": 0.0,
+    "coverage": 0.7166666666666667,
+    "soundness": 1.0,
+    "joint": 0.7166666666666667
+   }
+  }
+ },
+ "chain_head_bytes_per_traj": 71,
  "seed_robustness": {
   "1": {
    "any": {
@@ -15684,5 +15907,5 @@
    "joint_checkable": 1.0
   }
  ],
- "runtime_s": 17.342243194580078
+ "runtime_s": 20.861005783081055
 }

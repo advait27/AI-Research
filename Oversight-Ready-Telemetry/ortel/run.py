@@ -189,6 +189,36 @@ def degradation(corpus, sup, named, fractions=(0.0, 0.01, 0.05, 0.10, 0.20, 0.40
     return out
 
 
+def tail_truncation(corpus, sup, named, fractions=(0.0, 0.05, 0.10, 0.20, 0.40)):
+    """Tail truncation: the last ceil(p * n) spans of each trajectory are lost, as
+    when an exporter or collector stops before the session ends. Spec entries are
+    (G, mode, gap_aware, use_head); use_head supplies the terminal commitment (the
+    hash of the last span written) to the resolver."""
+    from math import ceil
+    out = {}
+    for p in fractions:
+        row = {}
+        for name, spec in named.items():
+            G, mode, gap_aware, use_head = spec
+            res = cor = 0
+            for t in corpus:
+                det = FAMILIES[t.family][0]
+                full = project(sup[t.tid], G)
+                k = ceil(p * len(full))
+                rows = full[:len(full) - k] if k else full
+                head = full[-1].get("evidence.hash") if (use_head and full) else None
+                ok, ans = resolve(det, rows, G, question(t), mode, gap_aware, head)
+                if ok:
+                    res += 1
+                    cor += (ans == t.truth[det])
+            row[name] = {"wrong": (res - cor) / len(corpus),
+                         "coverage": res / len(corpus),
+                         "soundness": (cor / res) if res else None,
+                         "joint": cor / len(corpus)}
+        out[str(p)] = row
+    return out
+
+
 def factorial_summary(tab, L):
     rows = {}
     for G in ALL_CONFIGS:
@@ -310,6 +340,14 @@ def main():
                  "MIN-ASSERT": named["MIN-ASSERT"],
                  "MIN-ASSERT+H": (min_any | {"H"}, "any", True)}
     deg = degradation(corpus, sup, deg_named)
+    tail_named = {"TYPED (no H)": (CONFIGS["TYPED"] - {"H"}, "any", False, False),
+                  "TYPED (H)": (CONFIGS["TYPED"], "any", True, False),
+                  "TYPED (H + head)": (CONFIGS["TYPED"], "any", True, True),
+                  "MIN-CHECK+H": (min_check | {"H"}, "checkable", True, False),
+                  "MIN-CHECK+H + head": (min_check | {"H"}, "checkable", True, True),
+                  "MIN-ASSERT+H": (min_any | {"H"}, "any", True, False),
+                  "MIN-ASSERT+H + head": (min_any | {"H"}, "any", True, True)}
+    tail = tail_truncation(corpus, sup, tail_named)
     for n in ("MIN-CHECK+H", "MIN-ASSERT+H"):
         G, mode = deg_named[n][0], deg_named[n][1]
         named_out[n] = {"groups": key(G), "mode": mode,
@@ -325,6 +363,12 @@ def main():
     from .schema import field_bytes
     ctr = sum(field_bytes("evidence.seq", i) for t in corpus for i in range(len(sup[t.tid])))
     gov_counter_bytes = ctr / len(corpus)
+    # the terminal commitment is one record per session: span count and last hash
+    head_bytes = statistics.mean(field_bytes("evidence.chain.count", len(sup[t.tid]))
+                                 + field_bytes("evidence.chain.head",
+                                               project(sup[t.tid], CONFIGS["TYPED"])[-1]
+                                               .get("evidence.hash"))
+                                 for t in corpus)
 
     # 8. seed robustness of the structural results
     robust = {}
@@ -347,7 +391,9 @@ def main():
                                 "sequence_counter_bytes": gov_counter_bytes},
            "minimal_sets": mins, "per_determination_minimal": pdm,
            "shapley": shap, "interactions": inter, "pareto": fronts,
-           "named": named_out, "degradation": deg, "seed_robustness": robust}
+           "named": named_out, "degradation": deg,
+           "tail_truncation": tail, "chain_head_bytes_per_traj": head_bytes,
+           "seed_robustness": robust}
     # compact table of the whole factorial
     res["factorial"] = [{"config": key(G), "n_groups": len(G),
                          "bytes": round(config_bytes(L, G), 2),
