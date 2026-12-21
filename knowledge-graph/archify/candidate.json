@@ -92,7 +92,7 @@
       "id": "c-verification-gap",
       "type": "security",
       "label": "Verification gap",
-      "explanation": "Capability-deployment verification gap. Organisations hold capability they cannot move to production because no accepted mechanism verifies outputs. P1 places it at the vendor-client boundary; later papers build instruments for parts of it. Papers: P1, P2, P3, P5.",
+      "explanation": "Capability-deployment verification gap. Organisations hold capability they cannot move to production because no accepted mechanism verifies outputs. P1 places it at the vendor-client boundary; later papers build instruments for parts of it. Papers: P1, P2, P3, P5, P6.",
       "pos": [
         260,
         110
@@ -120,7 +120,7 @@
       "id": "c-silent-failure",
       "type": "security",
       "label": "Silent unsoundness",
-      "explanation": "Silent unsoundness. Weak evidence produces confident wrong answers rather than visible refusals: elapsed time standing in for reviewer type (P2), absence under span loss (P5), wrong-version endorsement with identical outcomes (P3). Papers: P2, P3, P5.",
+      "explanation": "Silent unsoundness. Weak evidence produces confident wrong answers rather than visible refusals: elapsed time standing in for reviewer type (P2), absence under span loss (P5), wrong-version endorsement with identical outcomes (P3). Papers: P2, P3, P5, P6.",
       "pos": [
         560,
         110
@@ -134,7 +134,7 @@
       "id": "c-provenance-identity",
       "type": "security",
       "label": "Provenance & identity",
-      "explanation": "Provenance, derivation and claim identity. What evidence is about: derivation edges between values (P2, P5) and the process/observation version a claim names (P3). Papers: P2, P3, P5.",
+      "explanation": "Provenance, derivation and claim identity. What evidence is about: derivation edges between values (P2, P5) and the process/observation version a claim names (P3). Papers: P2, P3, P5, P6.",
       "pos": [
         40,
         110
@@ -148,7 +148,7 @@
       "id": "c-asserted-vs-checkable",
       "type": "security",
       "label": "Asserted vs checkable",
-      "explanation": "Asserted vs checkable evidence. A record that states the runtime's conclusions cannot expose a faulty enforcer; a checkable record lets an auditor recompute them (P5). P3's monitor likewise protects declared rules without authenticating evidence. Papers: P3, P5.",
+      "explanation": "Asserted vs checkable evidence. A record that states the runtime's conclusions cannot expose a faulty enforcer; a checkable record lets an auditor recompute them (P5). P3's monitor likewise protects declared rules without authenticating evidence. Papers: P3, P5, P6.",
       "pos": [
         1010,
         110
@@ -162,7 +162,7 @@
       "id": "c-telemetry-standards",
       "type": "security",
       "label": "Telemetry standards",
-      "explanation": "Agent telemetry standards. What the OpenTelemetry GenAI conventions should carry; P2 shows they add nothing for oversight today, P5 maps a minimal set onto span links and attributes. Papers: P2, P5.",
+      "explanation": "Agent telemetry standards. What the OpenTelemetry GenAI conventions should carry; P2 shows they add nothing for oversight today, P5 maps a minimal set onto span links and attributes. Papers: P2, P5, P6.",
       "pos": [
         770,
         420
@@ -225,6 +225,50 @@
       ],
       "size": [
         190,
+        56
+      ]
+    },
+    {
+      "id": "p6",
+      "type": "backend",
+      "label": "Agent process conformance",
+      "sublabel": "P6 · preprint",
+      "emphasis": true,
+      "explanation": "Log Construction and Conformance Blind Spots: Alignment-Based Checking of LLM Agent Traces Against Enterprise Process Models. Maps agent spans to event logs (incl. OCEL 2.0) with new groups P (case id, model version) and O (objects). 18,000 agent-executed cases in purchase-to-pay, claims and onboarding with seven planted deviations. Session-as-case flags 98.5% of compliant cases; parsed case ids misplace 20% of approvals. With P and F, alignments catch D1-D4 and D7 with no false alarms but pass every wrong approver and wrong binding as conformant. Minimal checkable record P R C F B at +32.5% bytes; token replay and Declare miss every unsanctioned activity.",
+      "pos": [
+        1200,
+        260
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "c-process-conformance",
+      "type": "security",
+      "label": "Agent process conformance",
+      "explanation": "Process conformance of agents. Checking an agent's behaviour against the enterprise's own process model with process-mining conformance checking; needs a case notion and the data perspective in the trace (P6). Papers: P6.",
+      "pos": [
+        1220,
+        110
+      ],
+      "size": [
+        170,
+        56
+      ]
+    },
+    {
+      "id": "a-apc",
+      "type": "database",
+      "label": "Agent process conformance benchmark and OCEL 2.0 exporter",
+      "explanation": "Agent process conformance benchmark and OCEL 2.0 exporter.  Papers: P6.",
+      "pos": [
+        1210,
+        420
+      ],
+      "size": [
+        180,
         56
       ]
     }
@@ -308,6 +352,47 @@
       "from": "p5",
       "to": "a-ortel",
       "label": "releases"
+    },
+    {
+      "from": "p6",
+      "to": "p5",
+      "variant": "emphasis",
+      "label": "builds on"
+    },
+    {
+      "from": "p6",
+      "to": "p2",
+      "variant": "dashed",
+      "label": "continues"
+    },
+    {
+      "from": "p6",
+      "to": "p3",
+      "variant": "dashed",
+      "label": "continues"
+    },
+    {
+      "from": "p6",
+      "to": "p1",
+      "variant": "dashed",
+      "label": "continues"
+    },
+    {
+      "from": "p6",
+      "to": "c-process-conformance"
+    },
+    {
+      "from": "p6",
+      "to": "c-silent-failure"
+    },
+    {
+      "from": "p6",
+      "to": "c-telemetry-standards"
+    },
+    {
+      "from": "p6",
+      "to": "a-apc",
+      "label": "releases"
     }
   ],
   "cards": [
@@ -318,7 +403,8 @@
         "P1: No peer-reviewed literature on FDE; headline AI-failure statistics fail provenance checks; Requirements unknowability, verification gap, cross-boundary mirroring; FDE is a transitional organisational form",
         "P2: OTel GenAI spans are indistinguishable from an action log (16.3% vs 16.3%); Weak records fail silently (52% answered, 27% wrong on intervention); Oracle typing without the relation still errs 47%",
         "P3: Only 20 of 220 beneficial historical acceptances were prerequisite-supported; No version bookkeeping: identical outcomes, 92 wrong-version endorsements",
-        "P5: Six groups give 100% checkable adequacy at +7.6% bytes; Article mappings, verdicts, hash chain: 96% of governance bytes, zero determinations; Under span loss, only gap detection prevents wrong answers, at a coverage cost"
+        "P5: Six groups give 100% checkable adequacy at +7.6% bytes; Article mappings, verdicts, hash chain: 96% of governance bytes, zero determinations; Under span loss, only gap detection prevents wrong answers, at a coverage cost",
+        "P6: Plain spans give no usable case notion (98.5% / 38.9% false alarms); Control-flow conformance passes every wrong approver and wrong binding; P R C F B detect all seven classes with no false alarms at +32.5% bytes"
       ]
     },
     {
@@ -328,7 +414,8 @@
         "P1: Structured multivocal literature review with evidence tiering; Process mapping onto ISO/IEC/IEEE 15288; Design science artifact (Hevner et al., 2004)",
         "P2: Generated benchmark with adversarial decoys; Conservative vs heuristic resolvers; coverage x soundness; Paired comparisons: exact McNemar, Wilson intervals, cluster bootstrap; Degradation under uniform span loss",
         "P3: Design science artifact (Hevner et al., 2004); Finite-horizon Bayesian decision-loss planning; Paired comparisons: exact McNemar, Wilson intervals, cluster bootstrap",
-        "P5: Full factorial ablation with exact Shapley values; Conservative vs heuristic resolvers; coverage x soundness; Paired comparisons: exact McNemar, Wilson intervals, cluster bootstrap; Degradation under uniform span loss"
+        "P5: Full factorial ablation with exact Shapley values; Conservative vs heuristic resolvers; coverage x soundness; Paired comparisons: exact McNemar, Wilson intervals, cluster bootstrap; Degradation under uniform span loss",
+        "P6: Design science artifact (Hevner et al., 2004); Generated benchmark with adversarial decoys; Full factorial ablation with exact Shapley values; Process-mining conformance checking (token replay, alignments, Declare)"
       ]
     },
     {
@@ -338,7 +425,8 @@
         "P1: ISO/IEC/IEEE 15288:2023; Systems of systems (Maier) and Conway's law",
         "P2: Janssen (2026) evidentiary-adequacy criterion; OpenTelemetry GenAI semantic conventions; EU AI Act (Reg. 2024/1689); Information-flow control and capability security (Denning; Dennis and Van Horn; CaMeL; Progent)",
         "P3: Six Sigma DMAIC; truth maintenance; decision-theoretic troubleshooting",
-        "P5: Janssen (2026) evidentiary-adequacy criterion; OpenTelemetry GenAI semantic conventions; EU AI Act (Reg. 2024/1689); Information-flow control and capability security (Denning; Dennis and Van Horn; CaMeL; Progent)"
+        "P5: Janssen (2026) evidentiary-adequacy criterion; OpenTelemetry GenAI semantic conventions; EU AI Act (Reg. 2024/1689); Information-flow control and capability security (Denning; Dennis and Van Horn; CaMeL; Progent)",
+        "P6: Process mining, conformance checking and OCEL 2.0; OpenTelemetry GenAI semantic conventions; EU AI Act (Reg. 2024/1689)"
       ]
     }
   ]

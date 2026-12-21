@@ -1,0 +1,3 @@
+__pycache__/
+results/quick*.json
+results/ocel/*.jsonocel
