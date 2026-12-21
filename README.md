@@ -175,6 +175,8 @@ This repository explores the engineering principles required to design, deploy, 
 
 ## Long-Term Research Roadmap
 
+From December 2026 all new work focuses on applied AI, forward deployed engineering and agentic systems in the enterprise. The ranked topic list, with research questions, methods and target HICSS minitracks, is in [`research-agenda/enterprise-agentic-ai-topics.md`](research-agenda/enterprise-agentic-ai-topics.md).
+
 Planned and in-progress research topics:
 
 - Forward Deployed Engineering
