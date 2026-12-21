@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "description": "Canonical knowledge graph of the PAISE papers. Edit this file (and graph.private.json for unpublished papers), then run build.py. See README.md, section 'Adding a new paper'.",
   "node_types": {
     "paper": "A written paper (preprint, submitted or published).",
@@ -294,6 +294,55 @@
       "id": "F5_loss",
       "type": "finding",
       "label": "Under span loss, only gap detection prevents wrong answers, at a coverage cost"
+    },
+    {
+      "id": "P6",
+      "type": "paper",
+      "short": "Agent process conformance",
+      "label": "Log Construction and Conformance Blind Spots: Alignment-Based Checking of LLM Agent Traces Against Enterprise Process Models",
+      "status": "preprint",
+      "path": "Agent-Process-Conformance/HICSS61-agent-process-conformance.pdf",
+      "kind": "Design science; generated benchmark with full factorial ablation",
+      "question": "Can process-mining conformance checking see what an enterprise AI agent did against the client's own process model, and what must the trace carry?",
+      "summary": "Maps agent spans to event logs (incl. OCEL 2.0) with new groups P (case id, model version) and O (objects). 18,000 agent-executed cases in purchase-to-pay, claims and onboarding with seven planted deviations. Session-as-case flags 98.5% of compliant cases; parsed case ids misplace 20% of approvals. With P and F, alignments catch D1-D4 and D7 with no false alarms but pass every wrong approver and wrong binding as conformant. Minimal checkable record P R C F B at +32.5% bytes; token replay and Declare miss every unsanctioned activity.",
+      "doi": "10.5281/zenodo.25501088"
+    },
+    {
+      "id": "C_process_conformance",
+      "type": "concept",
+      "label": "Process conformance of agents",
+      "short": "Agent process conformance",
+      "summary": "Checking an agent's behaviour against the enterprise's own process model with process-mining conformance checking; needs a case notion and the data perspective in the trace (P6)."
+    },
+    {
+      "id": "M_conformance_checking",
+      "type": "method",
+      "label": "Process-mining conformance checking (token replay, alignments, Declare)"
+    },
+    {
+      "id": "A_apc",
+      "type": "artifact",
+      "label": "Agent process conformance benchmark and OCEL 2.0 exporter"
+    },
+    {
+      "id": "F_process_mining",
+      "type": "foundation",
+      "label": "Process mining, conformance checking and OCEL 2.0"
+    },
+    {
+      "id": "F6_case_notion",
+      "type": "finding",
+      "label": "Plain spans give no usable case notion (98.5% / 38.9% false alarms)"
+    },
+    {
+      "id": "F6_conformant_but_wrong",
+      "type": "finding",
+      "label": "Control-flow conformance passes every wrong approver and wrong binding"
+    },
+    {
+      "id": "F6_min_record",
+      "type": "finding",
+      "label": "P R C F B detect all seven classes with no false alarms at +32.5% bytes"
     }
   ],
   "edges": [
@@ -699,6 +748,147 @@
     {
       "from": "F5_loss",
       "to": "C_silent_failure",
+      "type": "supports"
+    },
+    {
+      "from": "P6",
+      "to": "P5",
+      "type": "builds_on",
+      "label": "reuses the attribute groups and factorial design for a new consumer",
+      "evidence": "P6 s2.3, s3, s6"
+    },
+    {
+      "from": "P6",
+      "to": "P2",
+      "type": "continues_theme",
+      "label": "silent failure carried into process mining",
+      "evidence": "P6 s1, s5.2"
+    },
+    {
+      "from": "P6",
+      "to": "P3",
+      "type": "continues_theme",
+      "label": "governing model version as claim identity",
+      "evidence": "P6 s3, D7"
+    },
+    {
+      "from": "P6",
+      "to": "P1",
+      "type": "continues_theme",
+      "label": "go-live conformance test for deployment teams",
+      "evidence": "P6 s6"
+    },
+    {
+      "from": "P6",
+      "to": "C_process_conformance",
+      "type": "addresses",
+      "primary": true
+    },
+    {
+      "from": "P6",
+      "to": "C_silent_failure",
+      "type": "addresses",
+      "primary": true
+    },
+    {
+      "from": "P6",
+      "to": "C_telemetry_standards",
+      "type": "addresses",
+      "primary": true
+    },
+    {
+      "from": "P6",
+      "to": "C_authority",
+      "type": "addresses"
+    },
+    {
+      "from": "P6",
+      "to": "C_provenance_identity",
+      "type": "addresses"
+    },
+    {
+      "from": "P6",
+      "to": "C_asserted_vs_checkable",
+      "type": "addresses"
+    },
+    {
+      "from": "P6",
+      "to": "C_ground_truth_by_construction",
+      "type": "addresses"
+    },
+    {
+      "from": "P6",
+      "to": "C_verification_gap",
+      "type": "addresses"
+    },
+    {
+      "from": "P6",
+      "to": "M_design_science",
+      "type": "uses_method"
+    },
+    {
+      "from": "P6",
+      "to": "M_generated_benchmark",
+      "type": "uses_method"
+    },
+    {
+      "from": "P6",
+      "to": "M_factorial_shapley",
+      "type": "uses_method"
+    },
+    {
+      "from": "P6",
+      "to": "M_conformance_checking",
+      "type": "uses_method"
+    },
+    {
+      "from": "P6",
+      "to": "A_apc",
+      "type": "produces"
+    },
+    {
+      "from": "P6",
+      "to": "F_process_mining",
+      "type": "grounded_in"
+    },
+    {
+      "from": "P6",
+      "to": "F_otel_genai",
+      "type": "grounded_in"
+    },
+    {
+      "from": "P6",
+      "to": "F_eu_ai_act",
+      "type": "grounded_in"
+    },
+    {
+      "from": "P6",
+      "to": "F6_case_notion",
+      "type": "reports"
+    },
+    {
+      "from": "P6",
+      "to": "F6_conformant_but_wrong",
+      "type": "reports"
+    },
+    {
+      "from": "P6",
+      "to": "F6_min_record",
+      "type": "reports"
+    },
+    {
+      "from": "F6_case_notion",
+      "to": "C_process_conformance",
+      "type": "supports"
+    },
+    {
+      "from": "F6_conformant_but_wrong",
+      "to": "C_silent_failure",
+      "type": "supports"
+    },
+    {
+      "from": "F6_min_record",
+      "to": "C_telemetry_standards",
       "type": "supports"
     }
   ]

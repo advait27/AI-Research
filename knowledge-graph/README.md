@@ -16,8 +16,9 @@ The papers form one programme around a single gap that Paper 1 names: organisati
 - **P2 (agent-trace adequacy)** builds the first instrument for one part of that gap: can a runtime record actually answer an oversight question? It introduces AdequacyBench and finds that the *relation* (derivation, authority, binding), not the typing, is what weak records lack, and that they fail *silently*.
 - **P3 (process-version evidence)** carries the same concern into AI-assisted Six Sigma: evidence is only admissible for the *claim identity* (process and observation version) it was collected under.
 - **P5 (oversight-ready telemetry)** ablates the P2 record to the minimal attribute set (six groups, +7.6% bytes) and separates *asserted* from *checkable* evidence.
+- **P6 (agent process conformance)** turns the same question toward the enterprise's own process model: can process-mining conformance checking see what an agent did? Plain spans give no usable case notion, and with one, control-flow checking passes every wrong approver and wrong binding as conformant (*silent unsoundness* again). The minimal record adds a case id and model version to P5's evidence groups (+32.5% bytes).
 
-Paper ids follow the programme numbering; P4 (verification adequacy in agentic analytics) is still in draft and joins the graph when written. The map draws each paper's primary concepts only. The full matrix, including secondary concepts such as ground truth by construction, is in [GRAPH.md](GRAPH.md).
+Paper ids follow the programme numbering (P6 is the agent process conformance paper); P4 (verification adequacy in agentic analytics) is still in draft and joins the graph when written. The map draws each paper's primary concepts only. The full matrix, including secondary concepts such as ground truth by construction, is in [GRAPH.md](GRAPH.md).
 
 ## Adding a new paper
 

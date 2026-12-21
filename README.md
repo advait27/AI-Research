@@ -102,6 +102,32 @@ Article mappings, policy verdicts and the hash chain change no determination, ye
 
 ---
 
+### 4. Log Construction and Conformance Blind Spots: Alignment-Based Checking of LLM Agent Traces Against Enterprise Process Models
+
+**Status:** Preprint
+**DOI:** [10.5281/zenodo.25501088](https://doi.org/10.5281/zenodo.25501088)
+**Type:** Design science, generated benchmark with full factorial ablation
+
+**Abstract**
+
+Enterprises are putting AI agents into processes they already govern with process models, process-mining tools and conformance reports. This paper asks whether that machinery can check an agent: can its runtime trace become an event log that standard conformance checking accepts, which deviations does the check catch, and what must the trace carry? It generates 18,000 agent-executed cases of purchase-to-pay, insurance claims and customer onboarding, half carrying one of seven planted deviations, and evaluates three log-building strategies, three PM4Py checkers and all 64 combinations of six trace attribute groups.
+
+**Headline results**
+
+| Design | What it detects | False alarms | Bytes above OTel GenAI spans |
+|---|---|---|---|
+| One trace per agent session | everything, uselessly | 98.5% | 0.0% |
+| Case id parsed from tool arguments | wrong approver, wrong binding, stale version at ~38% | 38.9% | 0.0% |
+| Case id, model version, effect signature (P F) | skipped approval, reordering, unsanctioned activity, duplicate effect, stale version: 100%; wrong approver and wrong binding: 0% | 0% | 22.8% |
+| Minimal checkable record (P R C F B) | all seven classes, 100% | 0% | 32.5% |
+
+Control-flow conformance certifies every self-approval, expired approver and under-approved payment as conformant: the approval activity is present, in the right place. Token replay and Declare checking, with PM4Py defaults, miss every unsanctioned activity. Parsed case ids put 20% of approvals in the wrong case.
+
+**Paper:** [`Agent-Process-Conformance/HICSS61-agent-process-conformance.pdf`](Agent-Process-Conformance/HICSS61-agent-process-conformance.pdf)
+**Code and data:** [`Agent-Process-Conformance/`](Agent-Process-Conformance/)
+
+---
+
 ## Knowledge Graph
 
 [`knowledge-graph/`](knowledge-graph/) maps how the papers connect: shared concepts, methods, released artifacts and which paper builds on which. Open the [interactive map](knowledge-graph/knowledge-graph.html) or read the [generated tables](knowledge-graph/GRAPH.md). It is updated with every new paper (see [Adding a new paper](knowledge-graph/README.md#adding-a-new-paper)).
@@ -223,6 +249,15 @@ Planned and in-progress research topics:
   year         = {2026},
   note         = {Preprint},
   doi          = {10.5281/zenodo.25154966},
+  howpublished = {\url{https://github.com/advait27/AI-Research}}
+}
+@misc{dharmadhikari2026conformance,
+  author       = {Dharmadhikari, Advait},
+  title        = {Log Construction and Conformance Blind Spots: Alignment-Based
+                  Checking of LLM Agent Traces Against Enterprise Process Models},
+  year         = {2026},
+  note         = {Preprint},
+  doi          = {10.5281/zenodo.25501088},
   howpublished = {\url{https://github.com/advait27/AI-Research}}
 }
 ```
